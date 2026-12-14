@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Compact Hausdorff groups as Lascar groups of simple theories"
+  description: >-
+    Every compact Hausdorff group G is topologically isomorphic to the Lascar
+    group of a complete simple 1-based first-order theory. The theory can be
+    chosen to eliminate quantifiers in a one-sorted language of size at most
+    w(G) + ℵ₀ with only unary functions and binary relations.
+  authors:
+    - "Artem Chernikov"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Artem Chernikov"
+
+classification:
+  arxiv: ["math.LO", "math.GR"]
+  msc2020: ["03C45", "03B35", "22C05"]
+
+sources:
+  - title: "Compact groups as Lascar groups of simple theories"
+    type: paper
+    id: "sha256:7a70ad5cc5ab0aca81304d2664bd3f3f142c3d947be0f009f316cf179c42ee15"
+    location: "Introduction, main theorem of the unpublished manuscript"
+    relationship: formalizes
+    note: "The digest identifies the LaTeX source of the draft, which has no byline or public identifier."
+  - title: "Simple Theories and Hyperimaginaries"
+    authors: ["Enrique Casanovas"]
+    type: book
+    id: "https://doi.org/10.1017/CBO9781139003728"
+    location: "Proposition 12.16 and Chapter 16"
+    relationship: background
+
+status:
+  scope: >-
+    The project proves the main realization theorem and the countable-language
+    corollary. It expresses one-basedness by a real-witness criterion for
+    hyperimaginary families. The README gives the implication from that
+    criterion to the bounded-closure formulation using the standard calculus
+    of hyperimaginary independence. The regular-action and hyperimaginary
+    elimination corollaries discussed in the manuscript are outside the
+    compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      framework: "Codex"
+      tool_setup: "Lean, Mathlib, shell tooling, and the bundled Lake Comparator"
+      cost:
+        wall_time: "Not tracked"
+        spend_usd: "Not tracked"
+        hardware: "Local macOS development and verification"
+      prompting_notes: >-
+        The requester supplied the mathematical manuscript and specified
+        arbitrary compact Hausdorff groups, rigorous detail, and Palomar
+        submission requirements.
+  spend_usd: "Not tracked"
+  notes: >-
+    Codex wrote the Lean development and the submission files, diagnosed
+    compiler failures, and ran the local checks. The mathematical source is
+    the supplied manuscript.
+
+fidelity:
+  divergences: >-
+    The compact-group reduction uses a checked Peter–Weyl separation argument
+    and a matrix-group normal supplement. The one-basedness proof uses
+    bounded-orbit avoidance to choose real representatives. Conventions for
+    the realization statement are documented in Challenge.lean.
+
+review:
+  status: "Local machine checking and statement audit"
+  reviewers: []
+  notes: "No independent human review of this Lean submission has been recorded."
+
+alignment:
+  namespace: CompactLascar
+  statements:
+    - source: "Introduction, main theorem and language bound"
+      lean: "CompactLascar.compactHausdorffGroup_lascarRealization"
+      module: Solution
+      status: proved
+      note: "The bound holds for every topological basis."
+    - source: "Introduction, final sentence of the main theorem"
+      lean: "CompactLascar.compactMetrizableGroup_countableLascarRealization"
+      module: Solution
+      status: proved
+      note: "Compact metrizability supplies a countable topological basis."
+
+acknowledgements: "Mathlib, the Lean community, and the Palomar Registry."
